@@ -2,6 +2,5 @@
   "watch": ["src"],
   "ext": "js,json",
   "ignore": ["node_modules"],
-  "delay": 500,
-  "legacyWatch": true  // required inside containers
+  "exec": "node src/index.js"
 }

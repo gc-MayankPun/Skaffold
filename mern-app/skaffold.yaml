@@ -3,24 +3,22 @@ kind: Config
 metadata:
   name: mern-app
 
-# ── Build ──────────────────────────────────────────
 build:
   local:
-    push: false        # use local images, don't push to registry
+    push: true
   artifacts:
-
-    - image: core
-      context: core      # build context = ./core folder
+    - image: localhost:5000/core
+      context: core
       docker:
         dockerfile: dockerfile.dev
       sync:
-        manual:             # paths are relative to ./core context
-          - src: '**/*.js'     # NOT 'core/**/*.js' ← that would fail
+        manual:
+          - src: '**/*.js'
             dest: /app
           - src: '**/*.json'
             dest: /app
 
-    - image: notification
+    - image: localhost:5000/notification
       context: notification
       docker:
         dockerfile: dockerfile.dev
@@ -31,7 +29,6 @@ build:
           - src: '**/*.json'
             dest: /app
 
-# ── Manifests ──────────────────────────────────────
 manifests:
   rawYaml:
     - k8s/core-deployment.yml
@@ -40,7 +37,6 @@ manifests:
     - k8s/notification-service.yml
     - k8s/ingress.yml
 
-# ── Port Forwarding ────────────────────────────────
 portForward:
   - resourceType: service
     resourceName: core-service
